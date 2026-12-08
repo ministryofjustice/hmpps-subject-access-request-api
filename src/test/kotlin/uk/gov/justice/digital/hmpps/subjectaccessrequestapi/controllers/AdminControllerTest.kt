@@ -8,12 +8,15 @@ import org.mockito.Mockito.verify
 import org.mockito.kotlin.mock
 import org.mockito.kotlin.whenever
 import org.springframework.http.HttpStatus
+import org.springframework.security.core.Authentication
 import uk.gov.justice.digital.hmpps.subjectaccessrequestapi.models.ExtendedSubjectAccessRequestDetail
+import uk.gov.justice.digital.hmpps.subjectaccessrequestapi.models.Status
+import uk.gov.justice.digital.hmpps.subjectaccessrequestapi.models.SubjectAccessRequest
 import uk.gov.justice.digital.hmpps.subjectaccessrequestapi.models.SubjectAccessRequestAdminSummary
 import uk.gov.justice.digital.hmpps.subjectaccessrequestapi.services.SubjectAccessRequestService
 import java.time.LocalDate
 import java.time.LocalDateTime
-import java.util.UUID
+import java.util.*
 
 class AdminControllerTest {
   private val subjectAccessRequestService: SubjectAccessRequestService = mock()
@@ -118,6 +121,31 @@ class AdminControllerTest {
 
       verify(subjectAccessRequestService).restartSubjectAccessRequest(SAR_UUID)
       assertThat(response.statusCode).isEqualTo(HttpStatus.OK)
+    }
+  }
+
+  @Nested
+  inner class CancelSubjectAccessRequest {
+    @Test
+    fun `cancelSubjectAccessRequest is called`() {
+      val auth: Authentication = mock()
+      val sar = SubjectAccessRequest(
+        id = SAR_UUID,
+        status = Status.Cancelled,
+        sarCaseReferenceNumber = "1234",
+        services = mutableListOf(),
+      )
+
+      whenever(auth.name).thenReturn("ATestUser")
+      whenever(subjectAccessRequestService.cancelSubjectAccessRequest(SAR_UUID, "ATestUser"))
+        .thenReturn(sar)
+
+      val response = adminController.cancelSubjectAccessRequest(SAR_UUID, auth)
+
+      verify(subjectAccessRequestService).cancelSubjectAccessRequest(SAR_UUID, "ATestUser")
+      assertThat(response.statusCode).isEqualTo(HttpStatus.OK)
+      assertThat(response.body?.id).isEqualTo(SAR_UUID)
+      assertThat(response.body?.status).isEqualTo(Status.Cancelled)
     }
   }
 }
