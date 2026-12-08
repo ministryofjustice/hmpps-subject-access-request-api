@@ -21,6 +21,7 @@ import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RequestParam
 import org.springframework.web.bind.annotation.RestController
 import uk.gov.justice.digital.hmpps.subjectaccessrequestapi.config.trackEvent
+import uk.gov.justice.digital.hmpps.subjectaccessrequestapi.controllers.entity.SubjectAccessRequestResponseEntity
 import uk.gov.justice.digital.hmpps.subjectaccessrequestapi.models.SubjectAccessRequest
 import uk.gov.justice.digital.hmpps.subjectaccessrequestapi.models.SubjectAccessRequestAdminSummary
 import uk.gov.justice.digital.hmpps.subjectaccessrequestapi.services.SubjectAccessRequestService
@@ -182,8 +183,8 @@ class AdminController(
   fun cancelSubjectAccessRequest(
     @PathVariable("id") id: UUID,
     authentication: Authentication,
-  ): ResponseEntity<SubjectAccessRequest> = subjectAccessRequestService.cancelSubjectAccessRequest(
+  ): ResponseEntity<SubjectAccessRequestResponseEntity> = subjectAccessRequestService.cancelSubjectAccessRequest(
     id = id,
     username = authentication.name,
-  ).let { request -> ResponseEntity.ok(request) }
+  ).let { request -> ResponseEntity.ok(SubjectAccessRequestResponseEntity(request)) }
 }
