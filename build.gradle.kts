@@ -1,5 +1,5 @@
 plugins {
-  id("uk.gov.justice.hmpps.gradle-spring-boot") version "11.1.2"
+  id("uk.gov.justice.hmpps.gradle-spring-boot") version "11.1.4"
   id("org.jetbrains.kotlin.plugin.serialization") version "2.4.21"
   kotlin("plugin.spring") version "2.4.21"
   kotlin("plugin.jpa") version "2.4.21"
@@ -22,20 +22,20 @@ dependencies {
   implementation("org.springframework.boot:spring-boot-starter-data-jpa")
   implementation("org.springframework.boot:spring-boot-starter-webclient")
   implementation("uk.gov.justice.service.hmpps:hmpps-kotlin-spring-boot-starter:3.1.0")
-  implementation("org.json:json:20260814")
+  implementation("org.json:json:20261213")
   implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0")
   implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.0")
   // Temporarily pin swagger-ui for dompurify issues CVE-2026-11680(2-4)
   constraints {
     implementation("org.webjars:swagger-ui:5.34.1")
   }
-  implementation("io.sentry:sentry-spring-boot-4:8.65.1")
-  implementation("io.sentry:sentry-logback:8.65.1")
+  implementation("io.sentry:sentry-spring-boot-4:8.68.0")
+  implementation("io.sentry:sentry-logback:8.68.0")
 
   implementation("uk.gov.service.notify:notifications-java-client:6.2.1-RELEASE")
   implementation("net.javacrumbs.shedlock:shedlock-spring:7.12.0")
   implementation("net.javacrumbs.shedlock:shedlock-provider-jdbc-template:7.12.0")
-  implementation("com.slack.api:slack-api-client:1.56.0")
+  implementation("com.slack.api:slack-api-client:1.59.0")
   implementation("org.springframework.boot:spring-boot-starter-flyway")
   implementation("uk.gov.justice.service.hmpps:hmpps-subject-access-request-lib:2.12.0")
   implementation("commons-io:commons-io:2.22.0")
@@ -49,7 +49,7 @@ dependencies {
   testImplementation("uk.gov.justice.service.hmpps:hmpps-kotlin-spring-boot-starter-test:3.1.0")
   testImplementation("io.jsonwebtoken:jjwt-impl:0.13.0")
   testImplementation("io.jsonwebtoken:jjwt-jackson:0.13.0")
-  testImplementation("org.mockito:mockito-core:5.24.0")
+  testImplementation("org.mockito:mockito-core:5.25.0")
   testImplementation("org.springframework.security:spring-security-test")
   testImplementation("org.springframework.boot:spring-boot-starter-test")
   testImplementation("org.wiremock:wiremock-standalone:3.13.2")
