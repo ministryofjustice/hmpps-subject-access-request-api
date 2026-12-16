@@ -58,13 +58,13 @@ class UpdateTemplateVersionHealthService(
     serviceConfigurationRepository.findAllByEnabledAndTemplateMigrated()
       ?.filterNot { it.serviceName in excludedServices }
       ?.forEach { serviceConfiguration ->
-      try {
-        templateVersionHealthService.updateTemplateVersionHealthData(serviceConfiguration)
-      } catch (e: Exception) {
-        log.error("Problem updating template version health status for service {}", serviceConfiguration.serviceName, e)
-        failure = true
+        try {
+          templateVersionHealthService.updateTemplateVersionHealthData(serviceConfiguration)
+        } catch (e: Exception) {
+          log.error("Problem updating template version health status for service {}", serviceConfiguration.serviceName, e)
+          failure = true
+        }
       }
-    }
 
     log.info("Template version health statuses updated in database")
     if (failure) {
