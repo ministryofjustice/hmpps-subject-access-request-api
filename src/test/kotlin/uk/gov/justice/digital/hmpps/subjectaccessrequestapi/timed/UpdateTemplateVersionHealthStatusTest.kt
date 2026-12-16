@@ -55,6 +55,7 @@ class UpdateTemplateVersionHealthStatusTest {
   private val updateTemplateVersionHealthService = UpdateTemplateVersionHealthService(
     serviceConfigurationRepository,
     templateVersionHealthService,
+    setOf("G1", "G2", "G3"),
   )
 
   @AfterEach
@@ -86,6 +87,20 @@ class UpdateTemplateVersionHealthStatusTest {
     verify(templateVersionHealthService).updateTemplateVersionHealthData(serviceConfigurationOne)
     verify(templateVersionHealthService).updateTemplateVersionHealthData(serviceConfigurationTwo)
     verify(templateVersionHealthService).updateTemplateVersionHealthData(serviceConfigurationThree)
+  }
+
+  @Test
+  fun `should skip configured excluded services`() {
+    val g1 = serviceConfigurationOne.copy(id = UUID.randomUUID(), serviceName = "G1")
+    val g2 = serviceConfigurationOne.copy(id = UUID.randomUUID(), serviceName = "G2")
+    val g3 = serviceConfigurationOne.copy(id = UUID.randomUUID(), serviceName = "G3")
+    whenever(serviceConfigurationRepository.findAllByEnabledAndTemplateMigrated()).thenReturn(
+      listOf(g1, g2, g3, serviceConfigurationTwo),
+    )
+
+    updateTemplateVersionHealthService.updateTemplateVersionHealthData()
+
+    verify(templateVersionHealthService).updateTemplateVersionHealthData(serviceConfigurationTwo)
   }
 
   @Test

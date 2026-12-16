@@ -101,6 +101,8 @@ application:
     enabled: ${APPLICATION_TEMPLATE_VERSION_HEALTH_ENABLED:true}
     frequency: ${TEMPLATE_VERSION_HEALTH_FREQUENCY:300000} # 5 minutes
     lock-max: ${TEMPLATE_VERSION_HEALTH_MAX_LOCK:PT3M}
+    # services with no template endpoint, skipped by the template health update
+    excluded-services: ${TEMPLATE_VERSION_HEALTH_EXCLUDED_SERVICES:G1,G2,G3}
   alerts:
     template-health:
       enabled: ${APPLICATION_ALERTS_TEMPLATE_HEALTH_ENABLED:true}
