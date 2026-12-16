@@ -47,13 +47,18 @@ class UpdateTemplateVersionHealthService(
 ) {
   companion object {
     private val log = LoggerFactory.getLogger(this::class.java)
+
+    // G services do not expose a template endpoint
+    private val SERVICES_WITHOUT_TEMPLATES = setOf("G1", "G2", "G3")
   }
 
   fun updateTemplateVersionHealthData() {
     log.info("Updating template version health statuses in database")
 
     var failure = false
-    serviceConfigurationRepository.findAllByEnabledAndTemplateMigrated()?.forEach { serviceConfiguration ->
+    serviceConfigurationRepository.findAllByEnabledAndTemplateMigrated()
+      ?.filterNot { it.serviceName in SERVICES_WITHOUT_TEMPLATES }
+      ?.forEach { serviceConfiguration ->
       try {
         templateVersionHealthService.updateTemplateVersionHealthData(serviceConfiguration)
       } catch (e: Exception) {
