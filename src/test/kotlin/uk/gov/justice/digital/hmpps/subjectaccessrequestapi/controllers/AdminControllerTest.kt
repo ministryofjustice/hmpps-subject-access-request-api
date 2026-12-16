@@ -70,7 +70,7 @@ class AdminControllerTest {
         ),
       ).thenReturn(ADMIN_SUMMARY)
 
-      val result: SubjectAccessRequestAdminSummary = adminController.getSubjectAccessRequests(completed = false, errored = false, overdue = false, pending = false, search = "testSearchString", pageNumber = 1, pageSize = 1)
+      val result: SubjectAccessRequestAdminSummary = adminController.getAdminSubjectAccessRequests(completed = false, errored = false, overdue = false, pending = false, search = "testSearchString", pageNumber = 1, pageSize = 1)
 
       verify(subjectAccessRequestService).getSubjectAccessRequestAdminSummary(
         completed = false,
@@ -98,7 +98,7 @@ class AdminControllerTest {
         ),
       ).thenReturn(ADMIN_SUMMARY)
 
-      val result: SubjectAccessRequestAdminSummary = adminController.getSubjectAccessRequests()
+      val result: SubjectAccessRequestAdminSummary = adminController.getAdminSubjectAccessRequests()
 
       verify(subjectAccessRequestService).getSubjectAccessRequestAdminSummary(
         completed = true,
