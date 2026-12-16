@@ -3,6 +3,7 @@ package uk.gov.justice.digital.hmpps.subjectaccessrequestapi.timed
 import io.sentry.Sentry
 import net.javacrumbs.shedlock.spring.annotation.SchedulerLock
 import org.slf4j.LoggerFactory
+import org.springframework.beans.factory.annotation.Value
 import org.springframework.boot.autoconfigure.condition.ConditionalOnExpression
 import org.springframework.scheduling.annotation.Scheduled
 import org.springframework.stereotype.Component
@@ -44,12 +45,10 @@ class UpdateTemplateVersionHealthStatus(private val service: UpdateTemplateVersi
 class UpdateTemplateVersionHealthService(
   private val serviceConfigurationRepository: ServiceConfigurationRepository,
   private val templateVersionHealthService: TemplateVersionHealthService,
+  @param:Value("\${application.template-version-health.excluded-services:}") private val excludedServices: Set<String>,
 ) {
   companion object {
     private val log = LoggerFactory.getLogger(this::class.java)
-
-    // G services do not expose a template endpoint
-    private val SERVICES_WITHOUT_TEMPLATES = setOf("G1", "G2", "G3")
   }
 
   fun updateTemplateVersionHealthData() {
@@ -57,7 +56,7 @@ class UpdateTemplateVersionHealthService(
 
     var failure = false
     serviceConfigurationRepository.findAllByEnabledAndTemplateMigrated()
-      ?.filterNot { it.serviceName in SERVICES_WITHOUT_TEMPLATES }
+      ?.filterNot { it.serviceName in excludedServices }
       ?.forEach { serviceConfiguration ->
       try {
         templateVersionHealthService.updateTemplateVersionHealthData(serviceConfiguration)

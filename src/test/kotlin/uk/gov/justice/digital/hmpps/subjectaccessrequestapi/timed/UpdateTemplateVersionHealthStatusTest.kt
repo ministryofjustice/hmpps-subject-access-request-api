@@ -55,6 +55,7 @@ class UpdateTemplateVersionHealthStatusTest {
   private val updateTemplateVersionHealthService = UpdateTemplateVersionHealthService(
     serviceConfigurationRepository,
     templateVersionHealthService,
+    setOf("G1", "G2", "G3"),
   )
 
   @AfterEach
@@ -89,7 +90,7 @@ class UpdateTemplateVersionHealthStatusTest {
   }
 
   @Test
-  fun `should skip G services as they have no templates`() {
+  fun `should skip configured excluded services`() {
     val g1 = serviceConfigurationOne.copy(id = UUID.randomUUID(), serviceName = "G1")
     val g2 = serviceConfigurationOne.copy(id = UUID.randomUUID(), serviceName = "G2")
     val g3 = serviceConfigurationOne.copy(id = UUID.randomUUID(), serviceName = "G3")
