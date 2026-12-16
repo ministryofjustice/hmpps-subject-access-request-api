@@ -1,5 +1,5 @@
 plugins {
-  id("uk.gov.justice.hmpps.gradle-spring-boot") version "11.1.4"
+  id("uk.gov.justice.hmpps.gradle-spring-boot") version "11.1.5"
   id("org.jetbrains.kotlin.plugin.serialization") version "2.4.21"
   kotlin("plugin.spring") version "2.4.21"
   kotlin("plugin.jpa") version "2.4.21"
@@ -35,9 +35,9 @@ dependencies {
   implementation("uk.gov.service.notify:notifications-java-client:6.2.1-RELEASE")
   implementation("net.javacrumbs.shedlock:shedlock-spring:7.12.0")
   implementation("net.javacrumbs.shedlock:shedlock-provider-jdbc-template:7.12.0")
-  implementation("com.slack.api:slack-api-client:1.59.0")
+  implementation("com.slack.api:slack-api-client:1.60.0")
   implementation("org.springframework.boot:spring-boot-starter-flyway")
-  implementation("uk.gov.justice.service.hmpps:hmpps-subject-access-request-lib:2.12.0")
+  implementation("uk.gov.justice.service.hmpps:hmpps-subject-access-request-lib:2.12.2")
   implementation("commons-io:commons-io:2.22.0")
   implementation("com.google.guava:guava:33.8.0-jre")
 
@@ -52,7 +52,7 @@ dependencies {
   testImplementation("org.mockito:mockito-core:5.25.0")
   testImplementation("org.springframework.security:spring-security-test")
   testImplementation("org.springframework.boot:spring-boot-starter-test")
-  testImplementation("org.wiremock:wiremock-standalone:3.13.2")
+  testImplementation("org.wiremock:wiremock-standalone:3.13.3")
   testImplementation("org.springframework.boot:spring-boot-webtestclient")
   testImplementation("org.springframework.boot:spring-boot-starter-data-jpa-test")
 }
