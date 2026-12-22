@@ -81,7 +81,7 @@ class AdminController(
   @Parameter(name = "search", description = "If provided, only results containing this string in the case reference number or subject ID will be returned.", required = false, example = "A1234AA")
   @Parameter(name = "pageNumber", description = "The number of the page requested.", required = false, example = "1")
   @Parameter(name = "pageSize", description = "The number of results that make up a single page.", required = false, example = "20")
-  fun getSubjectAccessRequests(
+  fun getAdminSubjectAccessRequests(
     @RequestParam(required = false, name = "completed") completed: Boolean = true,
     @RequestParam(required = false, name = "errored") errored: Boolean = true,
     @RequestParam(required = false, name = "overdue") overdue: Boolean = true,

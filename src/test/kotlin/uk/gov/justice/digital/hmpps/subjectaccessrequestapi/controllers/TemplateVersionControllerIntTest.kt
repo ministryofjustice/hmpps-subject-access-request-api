@@ -1,7 +1,5 @@
 package uk.gov.justice.digital.hmpps.subjectaccessrequestapi.controllers
 
-import com.fasterxml.jackson.databind.ObjectMapper
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Nested
 import org.junit.jupiter.api.Test
@@ -246,21 +244,14 @@ class TemplateVersionControllerIntTest : TemplateVersionIntTestBase() {
       assertThat(existingTemplateVersions[1].status).isEqualTo(TemplateVersionStatus.PUBLISHED)
 
       val response = postTemplateVersion(serviceConfig.id, templateV2Body)
+        .expectStatus().isCreated
         .expectBody()
-        .returnResult()
-        .responseBody
-
-      // Manual JSON deserialization required here as the Spring Web test client was losing precision unmarshalling the
-      // LocalDateTime field.
-      val mapper = ObjectMapper().registerModule(JavaTimeModule())
-      val createdTemplate = mapper.readValue(response, TemplateVersionEntity::class.java)
-      assertThat(createdTemplate).isNotNull
 
       existingTemplateVersions =
         templateVersionRepository.findByServiceConfigurationIdOrderByVersionDesc(serviceConfig.id)
 
       assertThat(existingTemplateVersions).hasSize(2)
-      assertThat(existingTemplateVersions[0].id).isEqualTo(createdTemplate.id)
+      response.jsonPath("$.id").isEqualTo(existingTemplateVersions[0].id.toString())
       assertThat(existingTemplateVersions[0].serviceConfiguration).isEqualTo(serviceConfig)
       assertThat(existingTemplateVersions[0].version).isEqualTo(2)
       assertThat(existingTemplateVersions[0].createdAt).isNotNull()
