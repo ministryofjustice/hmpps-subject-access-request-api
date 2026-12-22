@@ -3,6 +3,7 @@ package uk.gov.justice.digital.hmpps.subjectaccessrequestapi.timed
 import io.sentry.Sentry
 import net.javacrumbs.shedlock.spring.annotation.SchedulerLock
 import org.slf4j.LoggerFactory
+import org.springframework.beans.factory.annotation.Value
 import org.springframework.boot.autoconfigure.condition.ConditionalOnExpression
 import org.springframework.scheduling.annotation.Scheduled
 import org.springframework.stereotype.Component
@@ -44,6 +45,7 @@ class UpdateTemplateVersionHealthStatus(private val service: UpdateTemplateVersi
 class UpdateTemplateVersionHealthService(
   private val serviceConfigurationRepository: ServiceConfigurationRepository,
   private val templateVersionHealthService: TemplateVersionHealthService,
+  @param:Value("\${application.template-version-health.excluded-services:}") private val excludedServices: Set<String>,
 ) {
   companion object {
     private val log = LoggerFactory.getLogger(this::class.java)
@@ -53,14 +55,16 @@ class UpdateTemplateVersionHealthService(
     log.info("Updating template version health statuses in database")
 
     var failure = false
-    serviceConfigurationRepository.findAllByEnabledAndTemplateMigrated()?.forEach { serviceConfiguration ->
-      try {
-        templateVersionHealthService.updateTemplateVersionHealthData(serviceConfiguration)
-      } catch (e: Exception) {
-        log.error("Problem updating template version health status for service {}", serviceConfiguration.serviceName, e)
-        failure = true
+    serviceConfigurationRepository.findAllByEnabledAndTemplateMigrated()
+      ?.filterNot { it.serviceName in excludedServices }
+      ?.forEach { serviceConfiguration ->
+        try {
+          templateVersionHealthService.updateTemplateVersionHealthData(serviceConfiguration)
+        } catch (e: Exception) {
+          log.error("Problem updating template version health status for service {}", serviceConfiguration.serviceName, e)
+          failure = true
+        }
       }
-    }
 
     log.info("Template version health statuses updated in database")
     if (failure) {
