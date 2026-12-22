@@ -1,8 +1,8 @@
 plugins {
-  id("uk.gov.justice.hmpps.gradle-spring-boot") version "11.1.5"
-  id("org.jetbrains.kotlin.plugin.serialization") version "2.4.21"
-  kotlin("plugin.spring") version "2.4.21"
-  kotlin("plugin.jpa") version "2.4.21"
+  id("uk.gov.justice.hmpps.gradle-spring-boot") version "11.1.6"
+  id("org.jetbrains.kotlin.plugin.serialization") version "2.5.0"
+  kotlin("plugin.spring") version "2.5.0"
+  kotlin("plugin.jpa") version "2.5.0"
 }
 
 configurations {
@@ -26,20 +26,20 @@ dependencies {
   implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0")
   implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.1")
 
-  implementation("io.sentry:sentry-spring-boot-4:8.68.0")
-  implementation("io.sentry:sentry-logback:8.68.0")
+  implementation("io.sentry:sentry-spring-boot-4:8.69.1")
+  implementation("io.sentry:sentry-logback:8.69.1")
 
   implementation("uk.gov.service.notify:notifications-java-client:6.2.1-RELEASE")
-  implementation("net.javacrumbs.shedlock:shedlock-spring:7.12.0")
-  implementation("net.javacrumbs.shedlock:shedlock-provider-jdbc-template:7.12.0")
-  implementation("com.slack.api:slack-api-client:1.60.0")
+  implementation("net.javacrumbs.shedlock:shedlock-spring:7.13.0")
+  implementation("net.javacrumbs.shedlock:shedlock-provider-jdbc-template:7.13.0")
+  implementation("com.slack.api:slack-api-client:1.61.0")
   implementation("org.springframework.boot:spring-boot-starter-flyway")
-  implementation("uk.gov.justice.service.hmpps:hmpps-subject-access-request-lib:2.12.2")
+  implementation("uk.gov.justice.service.hmpps:hmpps-subject-access-request-lib:2.12.3")
   implementation("commons-io:commons-io:2.22.0")
   implementation("com.google.guava:guava:33.8.0-jre")
 
   runtimeOnly("org.flywaydb:flyway-core")
-  runtimeOnly("com.h2database:h2:2.5.252")
+  runtimeOnly("com.h2database:h2:2.6.260")
   runtimeOnly("org.postgresql:postgresql:42.7.15")
   runtimeOnly("org.flywaydb:flyway-database-postgresql")
 
