@@ -1,5 +1,5 @@
 plugins {
-  id("uk.gov.justice.hmpps.gradle-spring-boot") version "11.1.6"
+  id("uk.gov.justice.hmpps.gradle-spring-boot") version "11.1.7"
   id("org.jetbrains.kotlin.plugin.serialization") version "2.5.0"
   kotlin("plugin.spring") version "2.5.0"
   kotlin("plugin.jpa") version "2.5.0"
@@ -34,7 +34,7 @@ dependencies {
   implementation("net.javacrumbs.shedlock:shedlock-provider-jdbc-template:7.13.0")
   implementation("com.slack.api:slack-api-client:1.61.0")
   implementation("org.springframework.boot:spring-boot-starter-flyway")
-  implementation("uk.gov.justice.service.hmpps:hmpps-subject-access-request-lib:2.12.3")
+  implementation("uk.gov.justice.service.hmpps:hmpps-subject-access-request-lib:2.12.4")
   implementation("commons-io:commons-io:2.22.0")
   implementation("com.google.guava:guava:33.8.0-jre")
 
